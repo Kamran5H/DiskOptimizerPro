@@ -383,6 +383,14 @@ class TestVersionSorting(unittest.TestCase):
         print("  Build number sort: chromium-1097 correctly identified as newest")
 
 
+try:
+    import customtkinter  # noqa: F401
+    HAS_CUSTOMTKINTER = True
+except ImportError:
+    HAS_CUSTOMTKINTER = False
+
+
+@unittest.skipUnless(HAS_CUSTOMTKINTER, "customtkinter is not installed in this Python environment")
 class TestGUIInstantiation(unittest.TestCase):
 
     def test_gui_v2_instantiation(self):
