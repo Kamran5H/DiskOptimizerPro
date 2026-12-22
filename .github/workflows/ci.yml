@@ -24,6 +24,23 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest customtkinter Pillow
 
+      - name: Point Tcl/Tk at the libraries bundled with Python
+        shell: python
+        run: |
+          import glob, os, sys
+          root = os.path.join(sys.base_prefix, "tcl")
+          tcl = sorted(glob.glob(os.path.join(root, "tcl8.*")))
+          tk = sorted(glob.glob(os.path.join(root, "tk8.*")))
+          print("Tcl:", tcl, "Tk:", tk)
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              if tcl:
+                  env.write(f"TCL_LIBRARY={tcl[-1]}\n")
+              if tk:
+                  env.write(f"TK_LIBRARY={tk[-1]}\n")
+
+      - name: Check that Tk starts
+        run: python -c "import tkinter; root = tkinter.Tk(); root.destroy(); print('Tk OK', tkinter.TkVersion)"
+
       - name: Validate Python Syntax
         run: python -m compileall -q .
 
